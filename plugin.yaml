@@ -1,7 +1,7 @@
 name: crawl4ai
 label: Crawl4AI
 kind: standalone
-version: 0.2.0
+version: 0.2.1
 author: whale
 homepage: https://github.com/soggywhale/hermes-crawl4ai
 description: >
