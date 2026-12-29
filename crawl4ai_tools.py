@@ -118,26 +118,32 @@ def handle_crawl_batch(args: dict, **kwargs) -> str:
     return json.dumps(_run_bridge("crawl_batch", args), ensure_ascii=False)
 
 
-def handle_cli(args=None, **kwargs) -> str:
-    """`hermes crawl4ai` — check the backend installation."""
+def handle_cli(args=None, **kwargs) -> int:
+    """`hermes crawl4ai` — check the backend installation.
+
+    Receives an argparse.Namespace from the CLI dispatcher; prints the report
+    and returns the process exit code (0 = backend healthy).
+    """
     python = _find_python()
     lines = []
     if python is None:
-        return (
+        print(
             "No crawl4ai venv found.\n"
             "Set up the sidecar once:\n"
             "  uv venv ~/.hermes/crawl4ai-venv\n"
-            "  ~/.hermes/crawl4ai-venv/bin/python -m pip install crawl4ai\n"
+            "  uv pip install --python ~/.hermes/crawl4ai-venv/bin/python crawl4ai\n"
             "  ~/.hermes/crawl4ai-venv/bin/crawl4ai-setup\n"
             "Or point Hermes at an existing one: CRAWL4AI_VENV=/path/to/venv"
         )
+        return 1
     lines.append(f"Bridge python: {python}")
     probe = subprocess.run(
         [python, "-c",
          "from crawl4ai.__version__ import __version__; print(__version__)"],
         capture_output=True, text=True, timeout=30,
     )
-    if probe.returncode == 0:
+    ok = probe.returncode == 0
+    if ok:
         lines.append(f"crawl4ai {probe.stdout.strip()} importable in the sidecar venv.")
     else:
         lines.append(
@@ -145,4 +151,5 @@ def handle_cli(args=None, **kwargs) -> str:
             f"  {python} -m pip install crawl4ai && {Path(python).parent}/crawl4ai-setup"
         )
     lines.append("Tools: crawl_url, extract_json, crawl_batch (toolset: crawl4ai)")
-    return "\n".join(lines)
+    print("\n".join(lines))
+    return 0 if ok else 1
