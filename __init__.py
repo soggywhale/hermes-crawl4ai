@@ -4,10 +4,11 @@ Provides the crawl4ai toolset: crawl_url (clean markdown + optional screenshot/p
 of a single page), extract_json (CSS/XPath-schema structured extraction), and
 crawl_batch (many URLs at once with the memory-adaptive dispatcher).
 
-Runs the crawl4ai library in-process against a local Playwright Chromium.
-Dependencies are declared in pyproject.toml; Hermes' plugin loader installs
-them into the active environment. Set CRAWL4AI_BROWSER=0 to skip browser
-features (markdown still works for static pages via the HTTP path).
+Runs crawl4ai in a dedicated sidecar venv via bridge.py (subprocess, JSON over
+stdio) — never inside Hermes' environment, because crawl4ai pins
+snowballstemmer~=2.2 while Hermes core pins ==3.2.1 on Python 3.14. See
+AGENTS.md for the architecture. Set CRAWL4AI_VENV to point at a non-default
+venv; without it, ~/.hermes/crawl4ai-venv and then `crawl4ai` on PATH are probed.
 
 This project uses Crawl4AI (https://github.com/unclecode/crawl4ai) for web
 data extraction.

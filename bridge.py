@@ -9,8 +9,9 @@ the file-descriptor level for the duration of the crawl, so stdout carries
 only the final JSON result. The parent (crawl4ai_tools.py) parses stdout and
 keeps stderr for error diagnostics.
 
-This file is copied verbatim into the crawl4ai venv's reach; it must only use
-the standard library plus crawl4ai.
+This file is executed in place by the parent (crawl4ai_tools.py) as a
+subprocess inside the crawl4ai venv; it must only use the standard library
+plus crawl4ai.
 
 This project uses Crawl4AI (https://github.com/unclecode/crawl4ai) for web
 data extraction.
