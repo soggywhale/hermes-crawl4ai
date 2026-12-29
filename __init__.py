@@ -42,12 +42,19 @@ def register(ctx) -> None:
             emoji=emoji,
         )
 
+    def _setup_cli(plugin_parser) -> None:
+        """No sub-arguments: the command takes none, so there is nothing to add."""
+        plugin_parser.add_argument(
+            "check", nargs="?", default=True,
+            help="Run the backend check (the only action)",
+        )
+
     ctx.register_cli_command(
         name="crawl4ai",
         help="Check and set up the Crawl4AI crawler backend",
-        description="Crawl4AI: verify the crawl4ai library and its browser are installed; "
-        "guide through `crawl4ai-setup` when they are not.",
-        setup_fn=None,
+        description="Crawl4AI: verify the crawl4ai sidecar venv and its browser are installed; "
+        "guide through crawl4ai-setup when they are not.",
+        setup_fn=_setup_cli,
         handler_fn=t.handle_cli,
     )
 
