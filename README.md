@@ -74,3 +74,18 @@ echo '{"tool":"crawl_url","args":{"url":"https://example.com"}}' \
 ```
 
 Artifacts (screenshots/PDFs) land in `$TMPDIR/hermes-crawl4ai/`.
+
+## Crawl4AI docs (offline reference)
+
+The upstream documentation source (`docs/md_v2` from
+https://github.com/unclecode/crawl4ai, the source of docs.crawl4ai.com v0.9.x)
+is vendored at `vendor/crawl4ai-docs/` and gitignored. Refresh with:
+
+```bash
+git clone --depth 1 https://github.com/unclecode/crawl4ai /tmp/c4a-src
+cp -r /tmp/c4a-src/docs/md_v2 vendor/crawl4ai-docs
+```
+
+Most relevant pages for this plugin: `core/browser-crawler-config.md`,
+`core/markdown-generation.md`, `core/cache-modes.md`,
+`advanced/multi-url-crawling.md`, `advanced/crawl-dispatcher.md`.
