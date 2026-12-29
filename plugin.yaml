@@ -1,0 +1,25 @@
+name: crawl4ai
+label: Crawl4AI
+kind: standalone
+version: 0.1.0
+author: whale
+homepage: https://github.com/unclecode/crawl4ai
+description: >
+  Crawl4AI for Hermes Agent: turns web pages into LLM-ready markdown with the
+  crawl4ai library (local Playwright Chromium). Provides crawl_url (clean
+  markdown of one page, optional screenshot and PDF), extract_json (CSS or
+  XPath schema extraction, no LLM needed), and crawl_batch (many URLs at once
+  via the memory-adaptive dispatcher). Deep multi-page crawling is available
+  through crawl_batch with a url pattern. This project uses Crawl4AI
+  (https://github.com/unclecode/crawl4ai) for web data extraction.
+provides_tools:
+  - crawl_url
+  - extract_json
+  - crawl_batch
+optional_env:
+  - name: CRAWL4AI_TIMEOUT
+    description: "Per-URL timeout in seconds (default 60)"
+  - name: CRAWL4AI_MAX_CONCURRENCY
+    description: "Max parallel pages for crawl_batch (default 5)"
+  - name: CRAWL4AI_BROWSER
+    description: "Set to 0 to disable browser features (static markdown only)"
