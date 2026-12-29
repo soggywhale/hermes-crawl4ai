@@ -1,25 +1,28 @@
 name: crawl4ai
 label: Crawl4AI
 kind: standalone
-version: 0.1.0
+version: 0.2.0
 author: whale
-homepage: https://github.com/unclecode/crawl4ai
+homepage: https://github.com/soggywhale/hermes-crawl4ai
 description: >
   Crawl4AI for Hermes Agent: turns web pages into LLM-ready markdown with the
   crawl4ai library (local Playwright Chromium). Provides crawl_url (clean
-  markdown of one page, optional screenshot and PDF), extract_json (CSS or
-  XPath schema extraction, no LLM needed), and crawl_batch (many URLs at once
-  via the memory-adaptive dispatcher). Deep multi-page crawling is available
-  through crawl_batch with a url pattern. This project uses Crawl4AI
-  (https://github.com/unclecode/crawl4ai) for web data extraction.
+  markdown of one page, optional screenshot and PDF), extract_json (CSS
+  schema extraction, no LLM needed), and crawl_batch (many URLs at once via
+  the memory-adaptive dispatcher). Runs crawl4ai in a dedicated sidecar venv
+  (CRAWL4AI_VENV, default ~/.hermes/crawl4ai-venv) because crawl4ai pins
+  snowballstemmer~=2.2 while Hermes core pins 3.2.1 on Python 3.14; the
+  plugin declares no Python dependencies of its own. This project uses
+  Crawl4AI (https://github.com/unclecode/crawl4ai) for web data extraction.
+python_runtime: external
 provides_tools:
   - crawl_url
   - extract_json
   - crawl_batch
 optional_env:
+  - name: CRAWL4AI_VENV
+    description: "Path to a venv containing crawl4ai (default: ~/.hermes/crawl4ai-venv, then crawl4ai on PATH)"
   - name: CRAWL4AI_TIMEOUT
     description: "Per-URL timeout in seconds (default 60)"
   - name: CRAWL4AI_MAX_CONCURRENCY
     description: "Max parallel pages for crawl_batch (default 5)"
-  - name: CRAWL4AI_BROWSER
-    description: "Set to 0 to disable browser features (static markdown only)"

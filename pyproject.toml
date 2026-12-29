@@ -1,13 +1,15 @@
 [project]
 name = "hermes-crawl4ai"
-version = "0.1.0"
-description = "Crawl4AI web crawler and scraper for Hermes Agent"
+version = "0.2.0"
+description = "Crawl4AI web crawler and scraper plugin for Hermes Agent (sidecar runtime)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
-dependencies = [
-  "crawl4ai>=0.9,<0.10",
-]
+# No dependencies: crawl4ai runs in a dedicated sidecar venv (see plugin.yaml
+# python_runtime: external). crawl4ai pins snowballstemmer~=2.2, which
+# conflicts with Hermes core's ==3.2.1 pin on Python 3.14, so it must not
+# enter the shared environment.
+dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/unclecode/crawl4ai"
+Homepage = "https://github.com/soggywhale/hermes-crawl4ai"
